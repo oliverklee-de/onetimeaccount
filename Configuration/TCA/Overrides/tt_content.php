@@ -14,14 +14,11 @@ $pluginSignature = ExtensionUtility::registerPlugin(
     // the icon visible in the drop-down in the BE
     'EXT:onetimeaccount/Resources/Public/Icons/Extension.svg',
 );
-
-// This removes the default controls from the plugin.
-// @phpstan-ignore-next-line We know that this array key exists and is an array.
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_excludelist'][$pluginSignature] = 'recursive,pages';
 // These two commands add the flexform configuration for the plugin.
 // @phpstan-ignore-next-line We know that this array key exists and is an array.
-$GLOBALS['TCA']['tt_content']['types']['list']['subtypes_addlist'][$pluginSignature] = 'pi_flexform';
+ExtensionManagementUtility::addToAllTCAtypes('tt_content', '--div--;Configuration,pi_flexform,', $pluginSignature, 'after:subheader');
 ExtensionManagementUtility::addPiFlexFormValue(
-    $pluginSignature,
+    '*',
     'FILE:EXT:onetimeaccount/Configuration/FlexForms/Plugin.xml',
+    $pluginSignature,
 );
