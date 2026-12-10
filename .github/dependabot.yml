@@ -1,4 +1,4 @@
-# https://docs.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
+# https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
 
 version: 2
 updates:
@@ -14,24 +14,74 @@ updates:
       interval: "daily"
     allow:
       - dependency-type: "development"
+
+    groups:
+      php-cs-fixer/typo3-coding-standards:
+        applies-to: version-updates
+        patterns:
+          - "friendsofphp/php-cs-fixer"
+          - "typo3/coding-standards"
+        update-types:
+          - "minor"
+          - "patch"
+      phpunit/typo3-testing-framework:
+        applies-to: version-updates
+        patterns:
+          - "phpunit/*"
+          - "typo3/testing-framework"
+        update-types:
+          - "minor"
+          - "patch"
+      phpstan/rector:
+        applies-to: version-updates
+        patterns:
+          - "phpstan/*"
+          - "rector/rector"
+          - "ssch/typo3-rector*"
+        update-types:
+          - "minor"
+          - "patch"
+      typo3/cms:
+        applies-to: version-updates
+        patterns:
+          - "typo3/cms-*"
+        update-types:
+          - "patch"
+      security-updates:
+        applies-to: security-updates
+        patterns:
+          - "phpunit/phpunit"
+          - "typo3/testing-framework"
+          - "symfony/*"
+      symfony:
+        applies-to: version-updates
+        patterns:
+          - "symfony/*"
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       - dependency-name: "helmich/typo3-typoscript-lint"
-      - dependency-name: "phpstan/phpstan"
-      - dependency-name: "phpstan/phpstan-phpunit"
-      - dependency-name: "phpstan/phpstan-strict-rules"
-      - dependency-name: "phpunit/phpcov"
-        versions: [ ">= 10.0" ]
-      - dependency-name: "phpunit/phpunit"
-        versions: [ ">= 11.0" ]
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "phpstan/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "phpunit/*"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "psr/log"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "rector/rector"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "saschaegerer/phpstan-typo3"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "ssch/*"
-      - dependency-name: "symfony/console"
-      - dependency-name: "symfony/translation"
-      - dependency-name: "symfony/yaml"
-      - dependency-name: "typo3/cms-fluid-styled-content"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "symfony/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typo3/cms-*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typo3/coding-standards"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "typo3/testing-framework"
-        versions: [ ">= 9.0.0" ]
+        update-types: ["version-update:semver-major"]
     versioning-strategy: "increase"
     milestone: 31
