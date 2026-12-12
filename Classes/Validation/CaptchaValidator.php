@@ -30,6 +30,7 @@ class CaptchaValidator extends AbstractValidator
     {
         $captchaSetting = $settings['captcha'] ?? '0';
         $this->enabled = (bool)$captchaSetting;
+        $this->acceptsEmptyValues = !$this->enabled;
     }
 
     /**
