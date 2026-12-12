@@ -9,6 +9,7 @@ use OliverKlee\Onetimeaccount\Service\CaptchaFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
@@ -83,7 +84,7 @@ final class CaptchaFactoryTest extends FunctionalTestCase
         $validUntil = $result->getValidUntil();
         self::assertInstanceOf(\DateTime::class, $validUntil);
         $validUntilAsString = $validUntil->format(self::DATE_FORMAT);
-        $expectedAnswer = GeneralUtility::hmac($validUntilAsString, self::ADDITIONAL_SECRET);
+        $expectedAnswer = GeneralUtility::makeInstance(HashService::class)->hmac($validUntilAsString, self::ADDITIONAL_SECRET);
 
         self::assertSame($expectedAnswer, $result->getCorrectAnswer());
     }
@@ -135,7 +136,7 @@ final class CaptchaFactoryTest extends FunctionalTestCase
         $this->subject->fillCorrectAnswer($captcha);
 
         $validUntilAsString = $validUntil->format(self::DATE_FORMAT);
-        $expectedAnswer = GeneralUtility::hmac($validUntilAsString, self::ADDITIONAL_SECRET);
+        $expectedAnswer = GeneralUtility::makeInstance(HashService::class)->hmac($validUntilAsString, self::ADDITIONAL_SECRET);
         self::assertSame($expectedAnswer, $captcha->getCorrectAnswer());
     }
 }

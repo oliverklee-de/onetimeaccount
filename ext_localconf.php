@@ -18,5 +18,6 @@ use OliverKlee\Onetimeaccount\Controller\UserWithoutAutologinController;
         [
             UserWithoutAutologinController::class => 'new, create',
         ],
+        ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
     );
 })();

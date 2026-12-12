@@ -7,6 +7,7 @@ namespace OliverKlee\Onetimeaccount\Service;
 use OliverKlee\Onetimeaccount\Domain\Model\Captcha;
 use Symfony\Component\DependencyInjection\Attribute\Autoconfigure;
 use TYPO3\CMS\Core\Context\Context;
+use TYPO3\CMS\Core\Crypto\HashService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 
 /**
@@ -18,7 +19,7 @@ class CaptchaFactory
     private const ADDITIONAL_SECRET = 'onetimeaccount-captcha';
     private const DATE_FORMAT = 'Y-m-d H:i:s';
 
-    public function __construct(private readonly Context $context) {}
+    public function __construct(private readonly Context $context, private readonly HashService $hashService) {}
 
     /**
      * Creates a new Captcha instance that is valid for exactly 5 minutes.
@@ -53,7 +54,7 @@ class CaptchaFactory
             return;
         }
 
-        $correctAnswer = GeneralUtility::hmac($validUntil->format(self::DATE_FORMAT), self::ADDITIONAL_SECRET);
+        $correctAnswer = $this->hashService->hmac($validUntil->format(self::DATE_FORMAT), self::ADDITIONAL_SECRET);
         $captcha->setCorrectAnswer($correctAnswer);
     }
 }
